@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ผู้ช่วยขายสินค้าสำหรับเด็ก</title>
+<style>
+    body {
+        font-family: 'Prompt', sans-serif;
+        margin: 0;
+        background-color: #fff8f0;
+        color: #333;
+    }
+    header {
+        background-color: #ff9ec4;
+        color: white;
+        padding: 1rem;
+        text-align: center;
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+    .container {
+        max-width: 900px;
+        margin: auto;
+        padding: 1rem;
+    }
+    .search-box {
+        margin-bottom: 1rem;
+        display: flex;
+        gap: 10px;
+    }
+    input[type="text"] {
+        flex: 1;
+        padding: 10px;
+        font-size: 1rem;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+    }
+    button {
+        padding: 10px 16px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+    button.add {
+        background-color: #ff80ab;
+        color: white;
+    }
+    button.add:hover {
+        background-color: #ff4d8b;
+    }
+    .products {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+    }
+    .card {
+        background-color: white;
+        padding: 1rem;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+    .card img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+    }
+    footer {
+        background-color: #ff9ec4;
+        text-align: center;
+        color: white;
+        padding: 0.5rem;
+        margin-top: 1rem;
+    }
+</style>
+</head>
+<body>
+<header>🛒 ผู้ช่วยขายสินค้าสำหรับเด็ก</header>
+<div class="container">
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ค้นหาสินค้า...">
+        <button onclick="searchProduct()">ค้นหา</button>
+    </div>
+    <div class="products" id="productList"></div>
+</div>
+<footer>© 2025 ร้านเด็กดี</footer>
+
+<script>
+const products = [
+    { name: "ตุ๊กตาหมีน่ารัก", price: 350, img: "https://via.placeholder.com/200?text=Bear" },
+    { name: "รถของเล่น", price: 150, img: "https://via.placeholder.com/200?text=Car" },
+    { name: "เสื้อยืดเด็ก", price: 200, img: "https://via.placeholder.com/200?text=T-shirt" },
+    { name: "รองเท้าผ้าใบเด็ก", price: 420, img: "https://via.placeholder.com/200?text=Shoes" },
+    { name: "สมุดระบายสี", price: 80, img: "https://via.placeholder.com/200?text=Coloring+Book" },
+];
+
+function displayProducts(list) {
+    const container = document.getElementById("productList");
+    container.innerHTML = "";
+    list.forEach(p => {
+        container.innerHTML += `
+            <div class="card">
+                <img src="${p.img}" alt="${p.name}">
+                <h3>${p.name}</h3>
+                <p>ราคา: ${p.price} บาท</p>
+                <button class="add" onclick="addToCart('${p.name}')">หยิบใส่ตะกร้า</button>
+            </div>
+        `;
+    });
+}
+
+function searchProduct() {
+    const keyword = document.getElementById("searchInput").value.toLowerCase();
+    const filtered = products.filter(p => p.name.toLowerCase().includes(keyword));
+    displayProducts(filtered);
+}
+
+function addToCart(name) {
+    alert(`เพิ่ม "${name}" ลงในตะกร้าแล้ว!`);
+}
+
+displayProducts(products);
+</script>
+</body>
+</html>
